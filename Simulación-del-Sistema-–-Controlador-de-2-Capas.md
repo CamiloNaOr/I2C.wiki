@@ -81,3 +81,31 @@ void loop() {
   delay(1000);
 }
 
+## Resultados de la Simulación
+
+Durante la simulación en Tinkercad se realizaron pruebas modificando manualmente el valor simulado de temperatura en el sensor LM35. El sistema reaccionó correctamente a los distintos escenarios planteados:
+
+| Temperatura simulada | LED encendido | Salida esperada en el Monitor Serial      |
+|----------------------|---------------|-------------------------------------------|
+| 25 °C                | No            | Temperatura recibida: 25 °C               |
+| 32 °C                | Sí            | Temperatura recibida: 32 °C               |
+| 29 °C                | No            | Temperatura recibida: 29 °C               |
+| 35 °C                | Sí            | Temperatura recibida: 35 °C               |
+
+**Observaciones:**
+- La comunicación I2C entre los dos Arduinos se mantuvo estable durante todas las iteraciones.
+- El sistema responde adecuadamente en tiempo real (<1 segundo de latencia).
+- La lógica de control se comportó de forma predecible y precisa ante los diferentes valores simulados.
+
+---
+
+## Conclusiones
+
+La simulación permitió validar los elementos clave del sistema de control distribuido:
+
+- La lectura de temperatura a través del sensor LM35 fue funcional y precisa.
+- La transmisión del dato por medio del protocolo I2C se estableció correctamente entre el maestro (Arduino Uno) y el esclavo (otro Arduino Uno).
+- La condición de activación del actuador (LED) funcionó correctamente cuando la temperatura superó los 30 °C.
+- El uso de Tinkercad facilitó la verificación previa del comportamiento del sistema antes de su implementación física con ESP32 y Arduino Uno reales.
+
+Estas pruebas confirmaron la viabilidad del diseño lógico y funcional del sistema de control de temperatura por capas.
