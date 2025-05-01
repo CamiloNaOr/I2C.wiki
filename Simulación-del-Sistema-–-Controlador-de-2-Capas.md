@@ -22,7 +22,7 @@ flowchart TD
     start --> sensor --> enviar --> recibir --> evaluar
     evaluar -- "Sí" --> encender --> fin
     evaluar -- "No" --> apagar --> fin
-
+```
 
 ## Código – Arduino Uno (Esclavo)
 
