@@ -3,9 +3,6 @@
 Esta sección documenta la simulación del sistema utilizando dos Arduino Uno en Tinkercad, replicando la comunicación entre un controlador maestro y un periférico esclavo mediante I2C. El objetivo fue validar la lectura de temperatura con un sensor LM35, la transmisión del dato por I2C, y la activación de un LED cuando se supera un umbral crítico (30 °C).
 
 ---
-
-## Diagrama de Actividad
-
 ## Diagrama de Actividad
 
 ```mermaid
