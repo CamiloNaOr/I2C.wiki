@@ -25,6 +25,7 @@ flowchart TD
 
 # Responsabilidad: Leer la temperatura del sensor LM35 conectado en A0 y enviar el valor (en °C) al maestro vía I2C.
 
+```cpp
 #include <Wire.h>
 
 #define SENSOR_PIN A0
@@ -46,11 +47,12 @@ void sendTemperature() {
   int temperatureInt = (int)temperatureC;
   Wire.write(temperatureInt);
 }
-
+```
 ## Código – Arduino Uno (Maestro)
 
 #Responsabilidad: Solicitar periódicamente la temperatura al esclavo y encender un LED si la temperatura supera los 30 °C.
 
+```cpp
 #include <Wire.h>
 
 #define SLAVE_ADDRESS 0x08
@@ -80,7 +82,7 @@ void loop() {
 
   delay(1000);
 }
-
+```
 ## Resultados de la Simulación
 
 Durante la simulación en Tinkercad se realizaron pruebas modificando manualmente el valor simulado de temperatura en el sensor LM35. El sistema reaccionó correctamente a los distintos escenarios planteados:
