@@ -6,6 +6,8 @@ Esta sección documenta la simulación del sistema utilizando dos Arduino Uno en
 
 ## Diagrama de Actividad
 
+## Diagrama de Actividad
+
 ```mermaid
 flowchart TD
     start([Inicio])
@@ -20,6 +22,7 @@ flowchart TD
     start --> sensor --> enviar --> recibir --> evaluar
     evaluar -- "Sí" --> encender --> fin
     evaluar -- "No" --> apagar --> fin
+
 
 ## Código – Arduino Uno (Esclavo)
 
