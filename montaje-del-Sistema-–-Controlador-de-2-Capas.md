@@ -1,4 +1,4 @@
-#Diagrama de actividad
+# Diagrama de actividad
 ```mermaid
 flowchart TD
     A[Inicio del programa] --> B[Inicializar Serial, I2C y LED]
