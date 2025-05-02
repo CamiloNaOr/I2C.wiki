@@ -1,3 +1,33 @@
+#Diagrama de actividad
+```mermaid
+flowchart TD
+    A[Inicio del programa] --> B[Inicializar Serial, I2C y LED]
+    B --> C[Conectar a Wi-Fi]
+    C --> D[Loop principal]
+
+    D --> E[Solicitar 4 bytes al esclavo por I2C]
+    E --> F{Datos completos recibidos?}
+    F -- No --> G[Imprimir error de datos]
+    F -- Sí --> H[Convertir bytes a float]
+
+    H --> I[Mostrar temperatura por Serial]
+    I --> J{Temperatura > 30°C?}
+    J -- Sí --> K[Encender LED]
+    J -- No --> L[Apagar LED]
+
+    K --> M[Wi-Fi conectado?]
+    L --> M
+
+    M -- No --> N[Intentar reconectar Wi-Fi]
+    M -- Sí --> O[Crear URL con API Key y temperatura]
+    O --> P[Enviar datos a ThingSpeak]
+    P --> Q[Esperar 20 segundos]
+    N --> Q
+    G --> Q
+    Q --> D
+```
+---
+
 # Dispositivo Maestro ESP32: Lectura de Temperatura + Alerta LED + Envío a ThingSpeak
 
 Este proyecto utiliza un ESP32 para:
