@@ -183,3 +183,22 @@ void sendTemp() {
   }
 }
 ```
+## Resultados del montaje experimental
+
+Con el montaje experimental se realizaron pruebas calentando el sensor LM35. El sistema reaccionó de la siguiente manera bajo distintas condiciones:
+
+| Temperatura obtenida | LED encendido | Respuesta HTTP |
+|----------------------|---------------|----------------|
+| 30.4 °C              | Sí            | 200            |
+| 28.4 °C              | No            | -1             |
+| 27.6 °C              | No            | -1             |
+| 23.2 °C              | No            | 200            |
+| 23.2 °C              | No            | 200            |
+
+---
+
+# Conclusiones
+
+- El sensor tiene muy buena respuesta y no muestra fallas
+- La conexión esnte los dos microcontroladores es robusta y puede resistir un cambio de programa sobre la marcha de ser necesario, el maestro simplemente espera la conexión
+- El envío de datos a ThingSpeak funciona, sin embargo, hay intermitencia al enviarlos, no siempre son cargados de manera exitosa y eso hace que se pierdan algunas lecturas
