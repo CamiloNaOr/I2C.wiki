@@ -193,7 +193,8 @@ Con el montaje experimental se realizaron pruebas calentando el sensor LM35. El 
 | 28.4 °C              | No            | -1             |
 | 27.6 °C              | No            | -1             |
 | 23.2 °C              | No            | 200            |
-| 23.2 °C              | No            | 200            |
+| 19.2 °C              | No            | 200            |
+| 19.6 °C              | No            | -1             |
 
 ---
 
